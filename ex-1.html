@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uttam's Wheel | Premium Bikes & Cars Showroom</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0d1b2a;
+            --secondary: #1b263b;
+            --accent: #ff6b35;
+            --light: #e0e1dd;
+            --dark: #0a0f1c;
+            --success: #2ecc71;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            color: var(--light);
+            background-color: #f5f5f5;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--primary);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            color: var(--accent);
+            font-size: 1.8rem;
+        }
+
+        .logo-text {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .logo-text span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            left: 0;
+            bottom: -5px;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.6rem 1.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #e55a2b;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(255, 107, 53, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--light);
+            border: 1px solid var(--light);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--light);
+            color: var(--primary);
+        }
+
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(13, 27, 42, 0.85), rgba(13, 27, 42, 0.9)), url('https://images.unsplash.com/photo-1489824904134-891ab64532f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            padding: 0 5%;
+            margin-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: white;
+            line-height: 1.1;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            color: var(--light);
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        /* Sections */
+        .section {
+            padding: 5rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary);
+        }
+
+        .section-title h2 {
+            font-size: 2.8rem;
+            position: relative;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 70%;
+            height: 4px;
+            background-color: var(--accent);
+            bottom: -10px;
+            left: 15%;
+        }
+
+        .section-title p {
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+
+        /* Inventory */
+        .inventory-filter {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.7rem 1.8rem;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        .inventory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .vehicle-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .vehicle-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .vehicle-img {
+            height: 200px;
+            width: 100%;
+            background-color: #eee;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .vehicle-info {
+            padding: 1.5rem;
+        }
+
+        .vehicle-info h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .vehicle-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            color: #666;
+        }
+
+        .vehicle-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        /* AI Canva Prompt Generator */
+        .ai-prompt-generator {
+            background-color: var(--primary);
+            border-radius: 15px;
+            padding: 3rem;
+            margin-top: 2rem;
+            color: white;
+        }
+
+        .ai-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .ai-header h3 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: white;
+        }
+
+        .ai-header p {
+            color: var(--light);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .prompt-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-control {
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            border: none;
+            font-family: 'Montserrat', sans-serif;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent);
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .prompt-result {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            position: relative;
+        }
+
+        .prompt-text {
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            min-height: 100px;
+            word-break: break-word;
+        }
+
+        .result-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+        }
+
+        /* About & Contact */
+        .about-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature {
+            text-align: center;
+            padding: 2rem;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .feature i {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .contact-form {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 3rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-logo {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo span {
+            color: var(--accent);
+        }
+
+        .footer-links h4, .footer-contact h4 {
+            color: white;
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .footer-contact p {
+            color: #aaa;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: var(--secondary);
+            border-radius: 50%;
+            color: white;
+            transition: background-color 0.3s;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--accent);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .nav-actions {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: flex;
+                flex-direction: column;
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: var(--primary);
+                padding: 2rem;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+                transform: translateY(-100%);
+                transition: transform 0.3s;
+                z-index: 999;
+            }
+
+            .mobile-menu.active {
+                transform: translateY(0);
+            }
+
+            .mobile-menu .nav-links {
+                display: flex;
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .mobile-menu .nav-actions {
+                display: flex;
+                flex-direction: column;
+                margin-top: 2rem;
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section {
+                padding: 3rem 5%;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .ai-prompt-generator {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <div class="logo-icon"><i class="fas fa-car"></i></div>
+                <div class="logo-text">UTTAM'S <span>WHEEL</span></div>
+            </div>
+            
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#inventory">Inventory</a></li>
+                <li><a href="#ai-tools">AI Tools</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            
+            <div class="nav-actions">
+                <button class="btn btn-secondary" id="loginBtn"><i class="fas fa-user"></i> Login</button>
+                <button class="btn btn-primary" id="bookTestDrive">Book Test Drive</button>
+            </div>
+            
+            <div class="mobile-toggle" id="mobileToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#inventory">Inventory</a></li>
+                <li><a href="#ai-tools">AI Tools</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            
+            <div class="nav-actions">
+                <button class="btn btn-secondary" id="loginBtnMobile"><i class="fas fa-user"></i> Login</button>
+                <button class="btn btn-primary" id="bookTestDriveMobile">Book Test Drive</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Discover Your Perfect <span>Ride</span></h1>
+            <p>Welcome to Uttam's Wheel - Your ultimate destination for premium bikes and cars. Explore our exclusive collection and find the vehicle that matches your style.</p>
+            <div class="cta-buttons">
+                <button class="btn btn-primary" id="exploreInventory">Explore Inventory</button>
+                <button class="btn btn-secondary" id="virtualTour">Take Virtual Tour</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Inventory Section -->
+    <section class="section" id="inventory">
+        <div class="section-title">
+            <h2>Our Premium Collection</h2>
+            <p>Discover the finest selection of bikes and cars, handpicked for quality and performance.</p>
+        </div>
+        
+        <div class="inventory-filter">
+            <button class="filter-btn active" data-filter="all">All Vehicles</button>
+            <button class="filter-btn" data-filter="car">Cars</button>
+            <button class="filter-btn" data-filter="bike">Bikes</button>
+            <button class="filter-btn" data-filter="sports">Sports</button>
+            <button class="filter-btn" data-filter="electric">Electric</button>
+        </div>
+        
+        <div class="inventory-grid" id="inventoryGrid">
+            <!-- Vehicle cards will be dynamically generated -->
+        </div>
+    </section>
+
+    <!-- AI Canva Prompt Generator -->
+    <section class="section" id="ai-tools">
+        <div class="section-title">
+            <h2>AI Design Assistant</h2>
+            <p>Generate custom Canva prompts for your vehicle advertisements and social media posts.</p>
+        </div>
+        
+        <div class="ai-prompt-generator">
+            <div class="ai-header">
+                <h3>Canva AI Prompt Generator</h3>
+                <p>Fill in the details below to create a custom AI prompt for designing stunning vehicle advertisements in Canva.</p>
+            </div>
+            
+            <div class="prompt-form">
+                <div class="form-group">
+                    <label for="vehicleType">Vehicle Type</label>
+                    <select id="vehicleType" class="form-control">
+                        <option value="sports car">Sports Car</option>
+                        <option value="luxury sedan">Luxury Sedan</option>
+                        <option value="SUV">SUV</option>
+                        <option value="motorcycle">Motorcycle</option>
+                        <option value="electric vehicle">Electric Vehicle</option>
+                        <option value="bike">Bike</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="vehicleBrand">Vehicle Brand</label>
+                    <input type="text" id="vehicleBrand" class="form-control" placeholder="e.g., BMW, Harley Davidson" value="BMW">
+                </div>
+                
+                <div class="form-group">
+                    <label for="vehicleModel">Vehicle Model</label>
+                    <input type="text" id="vehicleModel" class="form-control" placeholder="e.g., X5, Sportster" value="M8 Coupe">
+                </div>
+                
+                <div class="form-group">
+                    <label for="designStyle">Design Style</label>
+                    <select id="designStyle" class="form-control">
+                        <option value="modern and sleek">Modern & Sleek</option>
+                        <option value="vintage and classic">Vintage & Classic</option>
+                        <option value="luxurious and elegant">Luxurious & Elegant</option>
+                        <option value="sporty and aggressive">Sporty & Aggressive</option>
+                        <option value="minimalist and clean">Minimalist & Clean</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="colorScheme">Color Scheme</label>
+                    <input type="text" id="colorScheme" class="form-control" placeholder="e.g., black and gold, blue gradient" value="black and orange">
+                </div>
+                
+                <div class="form-group">
+                    <label for="purpose">Advertisement Purpose</label>
+                    <select id="purpose" class="form-control">
+                        <option value="social media post">Social Media Post</option>
+                        <option value="showroom banner">Showroom Banner</option>
+                        <option value="brochure design">Brochure Design</option>
+                        <option value="website banner">Website Banner</option>
+                        <option value="print advertisement">Print Advertisement</option>
+                    </select>
+                </div>
+            </div>
+            
+            <button class="btn btn-primary" id="generatePrompt" style="width: 100%; padding: 1rem; font-size: 1.1rem;">
+                <i class="fas fa-magic"></i> Generate Canva AI Prompt
+            </button>
+            
+            <div class="prompt-result" id="promptResult" style="display: none;">
+                <div class="prompt-text" id="generatedPromptText">
+                    <!-- Generated prompt will appear here -->
+                </div>
+                <div class="result-actions">
+                    <button class="btn btn-secondary" id="copyPrompt"><i class="fas fa-copy"></i> Copy Prompt</button>
+                    <button class="btn btn-primary" id="savePrompt"><i class="fas fa-save"></i> Save to Account</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="section-title">
+            <h2>About Uttam's Wheel</h2>
+            <p>Your trusted partner in finding the perfect vehicle for over 15 years.</p>
+        </div>
+        
+        <div class="about-content">
+            <div class="about-text">
+                <h3>Driving Excellence Since 2008</h3>
+                <p>Uttam's Wheel is a premier bike and car showroom with a legacy of providing top-quality vehicles to our customers. We specialize in both new and pre-owned vehicles, ensuring each one meets our rigorous quality standards.</p>
+                <p>Our team of automotive experts is dedicated to helping you find the perfect vehicle that matches your lifestyle, preferences, and budget.</p>
+                
+                <div class="features">
+                    <div class="feature">
+                        <i class="fas fa-award"></i>
+                        <h4>Quality Certified</h4>
+                        <p>Every vehicle undergoes 150-point inspection</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-handshake"></i>
+                        <h4>Trusted Dealership</h4>
+                        <p>15+ years of trusted service in the industry</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-headset"></i>
+                        <h4>24/7 Support</h4>
+                        <p>Round-the-clock customer service & support</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="about-image">
+                <div style="background-color: #ddd; height: 400px; border-radius: 10px; background-image: url('https://images.unsplash.com/photo-1486325212027-8081e485255e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80'); background-size: cover; background-position: center;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+        <div class="section-title">
+            <h2>Contact Us</h2>
+            <p>Get in touch with our team for inquiries, test drives, or any assistance you need.</p>
+        </div>
+        
+        <div class="contact-form">
+            <form id="contactForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" class="form-control" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" class="form-control" placeholder="your.email@example.com" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" class="form-control" placeholder="+1 (123) 456-7890" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="interest">Vehicle Interest</label>
+                        <select id="interest" class="form-control">
+                            <option value="">Select Vehicle Type</option>
+                            <option value="car">Car</option>
+                            <option value="bike">Bike</option>
+                            <option value="both">Both</option>
+                            <option value="not-sure">Not Sure Yet</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Your Message</label>
+                    <textarea id="message" class="form-control" rows="5" placeholder="Tell us about your requirements, preferred models, or any questions..." required></textarea>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem; font-size: 1.1rem; margin-top: 1.5rem;">
+                    <i class="fas fa-paper-plane"></i> Send Message
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-about">
+                <div class="footer-logo">UTTAM'S <span>WHEEL</span></div>
+                <p>Your premier destination for luxury bikes and cars. We provide quality vehicles with exceptional customer service since 2008.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#inventory">Inventory</a></li>
+                    <li><a href="#ai-tools">AI Tools</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-contact">
+                <h4>Contact Info</h4>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Auto Avenue, Motor City, MC 12345</p>
+                <p><i class="fas fa-phone"></i> +1 (800) 555-1234</p>
+                <p><i class="fas fa-envelope"></i> info@uttamswheel.com</p>
+                <p><i class="fas fa-clock"></i> Mon-Sat: 9AM - 8PM, Sun: 10AM - 6PM</p>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2023 Uttam's Wheel. All rights reserved. | Designed with <i class="fas fa-heart" style="color: var(--accent);"></i> for automotive enthusiasts</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobileToggle').addEventListener('click', function() {
+            document.getElementById('mobileMenu').classList.toggle('active');
+            this.innerHTML = document.getElementById('mobileMenu').classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobileMenu').classList.remove('active');
+                document.getElementById('mobileToggle').innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        // Vehicle inventory data
+        const vehicles = [
+            { id: 1, type: 'car', category: 'sports', name: 'BMW M8 Coupe', brand: 'BMW', year: '2023', price: '$145,000', image: 'bmw-m8', description: 'Luxury sports coupe with exceptional performance' },
+            { id: 2, type: 'car', category: 'luxury', name: 'Mercedes S-Class', brand: 'Mercedes', year: '2023', price: '$115,000', image: 'mercedes-s', description: 'Ultimate luxury sedan with cutting-edge technology' },
+            { id: 3, type: 'bike', category: 'sports', name: 'Ducati Panigale V4', brand: 'Ducati', year: '2023', price: '$28,000', image: 'ducati-panigale', description: 'High-performance sports bike with racing DNA' },
+            { id: 4, type: 'car', category: 'electric', name: 'Tesla Model S Plaid', brand: 'Tesla', year: '2023', price: '$135,000', image: 'tesla-model-s', description: 'Electric sedan with incredible acceleration' },
+            { id: 5, type: 'bike', category: 'electric', name: 'Zero SR/F', brand: 'Zero', year: '2023', price: '$22,000', image: 'zero-srf', description: 'Premium electric motorcycle with advanced features' },
+            { id: 6, type: 'car', category: 'sports', name: 'Porsche 911 Turbo S', brand: 'Porsche', year: '2023', price: '$215,000', image: 'porsche-911', description: 'Iconic sports car with exceptional performance' },
+            { id: 7, type: 'bike', category: 'cruiser', name: 'Harley Davidson Street Glide', brand: 'Harley Davidson', year: '2023', price: '$26,500', image: 'harley-street-glide', description: 'Classic cruiser with modern amenities' },
+            { id: 8, type: 'car', category: 'electric', name: 'Audi e-tron GT', brand: 'Audi', year: '2023', price: '$105,000', image: 'audi-etron-gt', description: 'Electric grand tourer with stunning design' }
+        ];
+
+        // Inventory filtering
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const inventoryGrid = document.getElementById('inventoryGrid');
+
+        function renderInventory(filter = 'all') {
+            inventoryGrid.innerHTML = '';
+            
+            const filteredVehicles = filter === 'all' 
+                ? vehicles 
+                : vehicles.filter(vehicle => vehicle.type === filter || vehicle.category === filter);
+            
+            filteredVehicles.forEach(vehicle => {
+                const vehicleCard = document.createElement('div');
+                vehicleCard.className = 'vehicle-card';
+                vehicleCard.setAttribute('data-type', vehicle.type);
+                vehicleCard.setAttribute('data-category', vehicle.category);
+                
+                // Random background images for demo (in real app, use actual vehicle images)
+                const imageUrls = [
+                    'https://images.unsplash.com/photo-1555215695-3004980ad54e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80',
+                    'https://images.unsplash.com/photo-1553440569-bcc63803a83d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80',
+                    'https://images.unsplash.com/photo-1566474603056-658926f3256a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80',
+                    'https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?ixlib=rb-4.0.3&auto=format&fit=crop&w-1350&q=80'
+                ];
+                
+                const randomImage = imageUrls[Math.floor(Math.random() * imageUrls.length)];
+                
+                vehicleCard.innerHTML = `
+                    <div class="vehicle-img" style="background-image: url('${randomImage}');"></div>
+                    <div class="vehicle-info">
+                        <h3>${vehicle.name}</h3>
+                        <div class="vehicle-meta">
+                            <span><i class="fas fa-tag"></i> ${vehicle.brand}</span>
+                            <span><i class="fas fa-calendar-alt"></i> ${vehicle.year}</span>
+                        </div>
+                        <p>${vehicle.description}</p>
+                        <div class="vehicle-price">${vehicle.price}</div>
+                        <div style="display: flex; gap: 10px;">
+                            <button class="btn btn-primary" style="flex: 1;" onclick="viewVehicleDetails(${vehicle.id})">View Details</button>
+                            <button class="btn btn-secondary" onclick="bookTestDriveModal(${vehicle.id})"><i class="fas fa-car"></i></button>
+                        </div>
+                    </div>
+                `;
+                
+                inventoryGrid.appendChild(vehicleCard);
+            });
+        }
+
+        // Initialize inventory
+        renderInventory();
+
+        // Filter button events
+        filterButtons.forEach
+        
